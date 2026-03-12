@@ -1,0 +1,41 @@
+import React, { Component } from 'react';
+import { View, Text, Image, Button, StyleSheet } from 'react-native';
+
+/* function App() {
+  return (
+  <View>
+    <Text>
+      Hello World!
+    </Text>
+  </View>
+  );
+} */
+
+class App extends Component {
+
+   render() {
+    return (
+      <View style={styles.area}>
+        <Text style={styles.textoprincipal}>Este é o 1º texto</Text>
+        <Text style={styles.alinhatexto}>Este é o 2º texto</Text>
+        <Text>Este é o 3º texto</Text>
+        <Text>Este é o 4º texto</Text>
+      </View>
+    );
+  }
+
+}
+
+const styles = StyleSheet.create({
+  area: {
+    marginTop: 40
+  },
+  textoprincipal: {
+    fontSize: 25,
+    color: 'red'
+  },
+  alinhatexto: {
+    textAlign: 'center'
+  }
+  })
+export default App;
