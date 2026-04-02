@@ -1,105 +1,118 @@
 import React, { Component } from 'react';
-import { View, Text, Image, Button, StyleSheet } from 'react-native';
-
+import { View, Text, StyleSheet, Button, Image, TouchableOpacity } from 'react-native';
 
 class App extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      numero: 0,
+      botaoVai: 'VAI',
+      ultimo: null
+    }
+    this.timer = null;
+    this.vai = this.vai.bind(this);
+    this.limpa = this.limpa.bind(this);
+  }
+  vai() {
+    if (this.timer != null) { // timer está girando
+      // Para o timer
+      clearInterval(this.timer);
+      this.timer = null; // reseta a variavel de controle
+      this.setState({ botaoVai: 'VAI' })
+    } else {
+      // incrementa o state em passos de 0.1 (100 ms) 
+      // atribui o resultado do setInterval() a variavel "timer"
+      this.timer = setInterval(() => {
+        this.setState({ numero: this.state.numero + 0.1 })
+      }, 100);
+      this.setState({ botaoVai: 'PARAR' })
+    }
+  }
+  limpa() {
+    if (this.timer != null) { // timer está girando
+      // Para o timer
+      clearInterval(this.timer);
+      this.timer = null; // reseta a variavel de controle
+    }
+    this.setState({
+      ultimo: this.state.numero,
+      botaoVai: 'VAI',
+      numero: 0
+    })
 
-   render() {
+  }
+  render() {
     return (
-      <View style={{flex:1}}>
-          <View style={styles.visor}>
-            <Text style={{color:'white', fontSize: 70}}>0</Text>
-          </View>
+      <View style={styles.container}>
+        <Image
+          source={require('./assets/crono.png')}
+          style={styles.cronometro}
+        />
 
-          <View style={styles.corpo}>
-            <View style={styles.linha}>
-             <View style={styles.botao}>
-                <Button title='7' color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='8' color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='9' color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='x' color="orange"/>
-              </View>
-            </View>
-            <View style={styles.linha}>
-              <View style={styles.botao}>
-                <Button title='7'color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='8'color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='9'color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='x'color="orange"/></View>
-            </View>
-            <View style={styles.linha}>
-              <View style={styles.botao}>
-                <Button title='4'color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='5'color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='6'color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='-'color="orange"/></View>
-            </View>
-            <View style={styles.linha}>
-              <View style={styles.botao}>
-                <Button title='1'color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='2'color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='3'color="darkgrey"/>
-              </View>
-              <View style={styles.botao}>
-                <Button title='+'color="orange"/>
-              </View>           
-            </View>
-            <View style={styles.linha}>
-              <View style={styles.botao}>
-                <Button title='0'color="darkgrey"/>
-              </View>  
-              <View style={styles.botao}>
-                <Button title=','color="darkgrey"/>
-              </View>  
-              <View style={styles.botao}>
-                <Button title='#'color="orange"/>
-              </View>           
-            </View>
-          </View>
+        <Text style={styles.timer}>
+        {this.state.numero.toFixed(2)}</Text>
+        <View style={styles.btnArea}>
+          <TouchableOpacity style={styles.btn} onPress={this.vai}>
+            <Text style={styles.btnTexto}>VAI</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.btn} onPress={this.limpa}>
+            <Text style={styles.btnTexto}>LIMPA</Text>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.utlArea}>
+          <Text style={styles.ultTxt}>
+            {this.state.ultimo > 0 ? 'Último tempo: ' + this.state.ultimo.toFixed(2): ''}
+          </Text>
+        </View>
       </View>
     );
   }
-
 }
 
-const styles = StyleSheet.create({
-  linha: {
-    flex: 1,
-    flexDirection: "row"
+   const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+      padding: 50,
+      backgroundColor: 'blue',
+      alignItems: 'center',
+      justifyContent: 'center'
     },
-  botao:{
-    flex: 1,
-    margin: 5
-  },
-  visor: {
-    alignItems:"flex-end", justifyContent: "flex-end", backgroundColor: "black", flex: 0.2, padding: 10
-  },
-  corpo:{
-    backgroundColor: "black",
-    flex: 0.8
-  }
-})
+    cronometro: {
+      width: 250,
+      height: 250,
+    },
+    timer: {
+      fontSize: 55,
+      fontWeight: 'bold',
+      color: '#fff',
+      marginTop: -150
+    },
+    btnArea: {
+      flexDirection: "row",
+      marginTop: 70,
+      height: 40
+    },
+    btn: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: "center",
+      backgroundColor: "#FFF",
+      height: 40,
+      margin: 17,
+      borderRadius: 9
+    },
+    btnTexto: {
+      fontSize: 20,
+      fontWeight: 'bold',
+      color: '#00aeef'
+    },
+    ultTxt: {
+      fontSize: 25,
+      fontStyle: 'italic',
+      color: '#FFF'
+    }
+  })
+
 
 export default App;
